@@ -3,60 +3,52 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Геометрия-игра: до параллелограмма</title>
+    <title>Геометрия-игра</title>
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
-
         body {
             background: linear-gradient(145deg, #1a2a3a 0%, #0f1a26 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            font-family: 'Segoe UI', Roboto, sans-serif;
             padding: 16px;
         }
-
         .game-container {
             max-width: 720px;
             width: 100%;
             background: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(4px);
             border-radius: 48px;
-            padding: 24px 24px 32px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6), inset 0 1px 2px rgba(255,255,255,0.1);
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
             border: 1px solid rgba(255,255,255,0.06);
         }
-
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             color: #b6d0e0;
             font-weight: 600;
-            padding: 0 8px 16px 8px;
+            padding-bottom: 16px;
             border-bottom: 1px solid rgba(255,255,255,0.08);
-            letter-spacing: 0.3px;
         }
-
         .score-box {
             background: #1e2f3d;
             padding: 8px 20px;
             border-radius: 60px;
             font-size: 1.2rem;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
             color: #e8f4ff;
         }
-
         .score-box span {
             color: #fedb7b;
             font-weight: 700;
         }
-
         .progress-badge {
             background: #2a3f4e;
             padding: 6px 18px;
@@ -64,24 +56,20 @@
             font-size: 0.9rem;
             color: #b0d0e5;
         }
-
         .question-area {
             background: #1e2e3c;
             margin: 24px 0 20px;
             padding: 28px 20px;
             border-radius: 32px;
-            box-shadow: inset 0 6px 12px rgba(0,0,0,0.5), 0 2px 0 rgba(255,255,255,0.05);
+            box-shadow: inset 0 6px 12px rgba(0,0,0,0.5);
         }
-
         .question-text {
             color: #f0f9ff;
             font-size: 1.35rem;
             line-height: 1.5;
             font-weight: 500;
             text-align: center;
-            word-break: break-word;
         }
-
         .question-hint {
             color: #92b3cc;
             font-size: 0.9rem;
@@ -89,14 +77,12 @@
             margin-top: 12px;
             font-style: italic;
         }
-
         .options-grid {
             display: flex;
             flex-direction: column;
             gap: 12px;
             margin: 12px 0 20px;
         }
-
         .option-btn {
             background: #233645;
             border: 2px solid #314b5c;
@@ -113,18 +99,11 @@
             align-items: center;
             gap: 12px;
         }
-
         .option-btn:hover:not(:disabled) {
             background: #2d4456;
             border-color: #5b7f97;
             transform: scale(1.01);
         }
-
-        .option-btn:active:not(:disabled) {
-            transform: translateY(2px);
-            box-shadow: 0 2px 0 #0f171f;
-        }
-
         .option-btn .letter {
             background: #1d2d3a;
             border-radius: 40px;
@@ -137,36 +116,30 @@
             color: #9bc0d6;
             flex-shrink: 0;
         }
-
         .option-btn.correct {
             background: #1e6b3e;
             border-color: #49b57b;
             box-shadow: 0 0 18px #2b8f55;
             color: #fff;
         }
-
         .option-btn.correct .letter {
             background: #1a5a34;
             color: #b0f0c0;
         }
-
         .option-btn.wrong {
             background: #782a33;
             border-color: #c7515f;
             box-shadow: 0 0 18px #a03e4b;
             color: #fff;
         }
-
         .option-btn.wrong .letter {
             background: #641f27;
             color: #f5b5b5;
         }
-
         .option-btn:disabled {
             cursor: default;
             opacity: 0.75;
         }
-
         .feedback-box {
             min-height: 48px;
             padding: 12px 16px;
@@ -179,7 +152,6 @@
             align-items: center;
             border-left: 4px solid #3d6b85;
         }
-
         .action-row {
             display: flex;
             justify-content: flex-end;
@@ -187,7 +159,6 @@
             gap: 14px;
             flex-wrap: wrap;
         }
-
         .btn {
             background: #2e475b;
             border: none;
@@ -199,112 +170,83 @@
             cursor: pointer;
             transition: 0.15s ease;
             box-shadow: 0 6px 0 #14212b;
-            letter-spacing: 0.5px;
             border: 1px solid #4b6a7e;
         }
-
         .btn:hover:not(:disabled) {
             background: #3d5b72;
             transform: scale(1.02);
         }
-
         .btn:active:not(:disabled) {
             transform: translateY(3px);
             box-shadow: 0 3px 0 #14212b;
         }
-
         .btn:disabled {
             opacity: 0.4;
             transform: translateY(4px);
             box-shadow: 0 2px 0 #14212b;
             cursor: not-allowed;
         }
-
         .btn-primary {
             background: #ddb86b;
             border-color: #f5d796;
             color: #1e2b33;
             box-shadow: 0 6px 0 #8f6f38;
         }
-
         .btn-primary:hover:not(:disabled) {
             background: #eacc8a;
         }
-
         .btn-secondary {
             background: #3c4f5e;
             border-color: #5b7487;
         }
-
         .result-screen {
             text-align: center;
             padding: 24px 12px;
         }
-
         .result-screen h2 {
             color: #f5e7c0;
             font-size: 2.2rem;
             margin-bottom: 12px;
         }
-
         .result-screen p {
             color: #c6dbe9;
             font-size: 1.2rem;
         }
-
         .result-screen .big-score {
             font-size: 4rem;
             font-weight: 800;
             color: #fedb7b;
             text-shadow: 0 0 30px #f7b73e;
         }
-
         .hidden {
             display: none !important;
         }
-
         @media (max-width: 480px) {
-            .question-text {
-                font-size: 1.1rem;
-            }
-            .option-btn {
-                padding: 14px 18px;
-                font-size: 1rem;
-            }
-            .btn {
-                padding: 12px 22px;
-                font-size: 0.95rem;
-            }
+            .question-text { font-size: 1.1rem; }
+            .option-btn { padding: 14px 18px; font-size: 1rem; }
+            .btn { padding: 12px 22px; font-size: 0.95rem; }
         }
     </style>
 </head>
 <body>
 <div class="game-container" id="app">
-    <!-- Header -->
     <div class="header">
         <div class="progress-badge" id="progressDisplay">Вопрос 1 / 10</div>
         <div class="score-box">⭐ <span id="scoreDisplay">0</span></div>
     </div>
-
-    <!-- Основная игровая область -->
     <div id="gameArea">
         <div class="question-area">
-            <div class="question-text" id="questionText">Загрузка вопроса...</div>
-            <div class="question-hint" id="hintText"> </div>
+            <div class="question-text" id="questionText">Загрузка...</div>
+            <div class="question-hint" id="hintText"></div>
         </div>
-
         <div class="options-grid" id="optionsContainer"></div>
-
         <div class="feedback-box" id="feedbackBox">💡 Выбери вариант и нажми «Проверить»</div>
-
         <div class="action-row">
             <button class="btn btn-secondary" id="resetBtn">🔄 Сброс</button>
             <button class="btn btn-primary" id="checkBtn">✅ Проверить</button>
             <button class="btn btn-secondary hidden" id="nextBtn">➡️ Следующий</button>
         </div>
     </div>
-
-    <!-- Экран результата -->
     <div id="resultScreen" class="result-screen hidden">
         <h2>🏁 Игра завершена</h2>
         <p>Твой результат</p>
@@ -313,14 +255,12 @@
         <button class="btn btn-primary" style="margin-top: 28px;" id="restartFromResultBtn">🔁 Играть снова</button>
     </div>
 </div>
-
 <script>
     (function() {
-        // ---------- БАНК ВОПРОСОВ (геометрия 7-8, до параллелограмма включительно) ----------
         const questions = [
             {
                 question: "В параллелограмме ABCD угол A = 70°. Чему равен угол C?",
-                hint: "Вспомни свойство противоположных углов параллелограмма.",
+                hint: "Противоположные углы параллелограмма равны.",
                 options: ["70°", "110°", "90°", "20°"],
                 correct: 0
             },
@@ -344,7 +284,7 @@
             },
             {
                 question: "Какое утверждение ВЕРНО для любого параллелограмма?",
-                hint: "Одно из свойств: диагонали ... или углы ...",
+                hint: "Одно из свойств параллелограмма.",
                 options: [
                     "Диагонали равны",
                     "Противоположные стороны равны",
@@ -368,7 +308,7 @@
             {
                 question: "Если в четырёхугольнике противоположные стороны попарно равны, то это ...",
                 hint: "Какой четырёхугольник имеет такой признак?",
-                options: ["Трапеция", "Параллелограмм", "Ромб (но это частный случай)", "Прямоугольник"],
+                options: ["Трапеция", "Параллелограмм", "Ромб", "Прямоугольник"],
                 correct: 1
             },
             {
@@ -385,14 +325,10 @@
             }
         ];
 
-        // ---------- СОСТОЯНИЕ ----------
-        let currentIndex = 0;
-        let score = 0;
-        let isAnswered = false;      // заблокировать повторные клики по опциям
-        let totalQuestions = questions.length;
+        let currentIndex = 0, score = 0, isAnswered = false;
+        const totalQuestions = questions.length;
 
-        // DOM-элементы
-        const questionText = document.getElementById('questionText');
+        const qText = document.getElementById('questionText');
         const hintText = document.getElementById('hintText');
         const optionsContainer = document.getElementById('optionsContainer');
         const feedbackBox = document.getElementById('feedbackBox');
@@ -401,15 +337,13 @@
         const checkBtn = document.getElementById('checkBtn');
         const nextBtn = document.getElementById('nextBtn');
         const resetBtn = document.getElementById('resetBtn');
-        const restartFromResultBtn = document.getElementById('restartFromResultBtn');
-
+        const restartBtn = document.getElementById('restartFromResultBtn');
         const gameArea = document.getElementById('gameArea');
         const resultScreen = document.getElementById('resultScreen');
         const finalScore = document.getElementById('finalScore');
         const resultMessage = document.getElementById('resultMessage');
 
-        // ---------- ВСПОМОГАТЕЛЬНЫЕ ----------
-        function shuffleArray(arr) {
+        function shuffle(arr) {
             for (let i = arr.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [arr[i], arr[j]] = [arr[j], arr[i]];
@@ -417,25 +351,13 @@
             return arr;
         }
 
-        // ---------- ОТРИСОВКА ВОПРОСА ----------
         function renderQuestion(index) {
             const q = questions[index];
-            if (!q) return;
-
-            questionText.textContent = q.question;
+            qText.textContent = q.question;
             hintText.textContent = q.hint ? '💡 ' + q.hint : '';
-
-            // Перемешиваем варианты, но запоминаем правильный индекс
-            const optCopy = [...q.options];
-            const correctAnswer = q.options[q.correct];   // текст правильного ответа
-            const shuffled = shuffleArray(optCopy);
-            // находим новый индекс правильного ответа в перемешанном массиве
-            const newCorrectIndex = shuffled.indexOf(correctAnswer);
-
-            // сохраняем в data-атрибут контейнера, чтобы знать правильный вариант
-            optionsContainer.dataset.correctIndex = newCorrectIndex;
-
-            // генерируем кнопки
+            const shuffled = shuffle([...q.options]);
+            const correctIndex = shuffled.indexOf(q.options[q.correct]);
+            optionsContainer.dataset.correctIndex = correctIndex;
             optionsContainer.innerHTML = '';
             const letters = ['A', 'B', 'C', 'D'];
             shuffled.forEach((text, idx) => {
@@ -446,114 +368,73 @@
                 btn.addEventListener('click', onOptionClick);
                 optionsContainer.appendChild(btn);
             });
-
-            // сброс состояний
             isAnswered = false;
             checkBtn.disabled = false;
             nextBtn.classList.add('hidden');
-            // убираем классы правильных/неправильных
             document.querySelectorAll('.option-btn').forEach(b => {
                 b.classList.remove('correct', 'wrong');
                 b.disabled = false;
             });
-
             feedbackBox.innerHTML = '💡 Выбери вариант и нажми «Проверить»';
-            // обновить прогресс
             progressDisplay.textContent = `Вопрос ${index + 1} / ${totalQuestions}`;
             scoreDisplay.textContent = score;
         }
 
-        // ---------- ОБРАБОТЧИК КЛИКА ПО ОПЦИИ ----------
         function onOptionClick(e) {
             if (isAnswered) return;
             const btn = e.currentTarget;
-            // убираем выделение у всех
-            document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('correct', 'wrong'));
-            // добавляем визуальный намёк (выделим выбранный)
-            btn.classList.add('correct'); // временно, но потом перерисуется при проверке
-            // запомним выбранный индекс
-            const allBtns = document.querySelectorAll('.option-btn');
-            allBtns.forEach(b => b.classList.remove('correct'));
+            document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('correct'));
             btn.classList.add('correct');
-            // сохраним выбранный индекс в data
             optionsContainer.dataset.selectedIndex = btn.dataset.index;
         }
 
-        // ---------- ПРОВЕРКА ----------
         function checkAnswer() {
             if (isAnswered) return;
-
             const selectedIdx = optionsContainer.dataset.selectedIndex;
             if (selectedIdx === undefined) {
                 feedbackBox.innerHTML = '⚠️ Сначала выбери один из вариантов!';
                 return;
             }
-
             const correctIdx = parseInt(optionsContainer.dataset.correctIndex, 10);
             const allBtns = document.querySelectorAll('.option-btn');
-
-            // блокируем всё
             isAnswered = true;
             checkBtn.disabled = true;
             allBtns.forEach(b => b.disabled = true);
-
             const isCorrect = (parseInt(selectedIdx, 10) === correctIdx);
             if (isCorrect) {
-                score += 1;
+                score++;
                 scoreDisplay.textContent = score;
-                feedbackBox.innerHTML = '✅ Совершенно верно! +1 балл';
+                feedbackBox.innerHTML = '✅ Верно! +1 балл';
             } else {
                 feedbackBox.innerHTML = `❌ Неверно. Правильный ответ: ${allBtns[correctIdx].textContent.trim()}`;
             }
-
-            // подсветка
             allBtns.forEach((b, i) => {
-                if (i === correctIdx) {
-                    b.classList.add('correct');
-                } else if (i === parseInt(selectedIdx, 10) && !isCorrect) {
-                    b.classList.add('wrong');
-                }
+                if (i === correctIdx) b.classList.add('correct');
+                else if (i === parseInt(selectedIdx, 10) && !isCorrect) b.classList.add('wrong');
             });
-
-            // показать кнопку "Следующий" или "Результат"
-            if (currentIndex === totalQuestions - 1) {
-                nextBtn.textContent = '📊 Результат';
-            } else {
-                nextBtn.textContent = '➡️ Следующий';
-            }
+            nextBtn.textContent = currentIndex === totalQuestions - 1 ? '📊 Результат' : '➡️ Следующий';
             nextBtn.classList.remove('hidden');
         }
 
-        // ---------- ПЕРЕХОД К СЛЕДУЮЩЕМУ / ЗАВЕРШЕНИЕ ----------
         function goToNext() {
             if (currentIndex < totalQuestions - 1) {
                 currentIndex++;
                 renderQuestion(currentIndex);
             } else {
-                // игра завершена
-                showResultScreen();
+                gameArea.classList.add('hidden');
+                resultScreen.classList.remove('hidden');
+                finalScore.textContent = score;
+                const percent = Math.round((score / totalQuestions) * 100);
+                let msg = percent === 100 ? '🌟 Идеально! Ты гений!' :
+                          percent >= 80 ? '🔥 Отлично! Ты хорошо знаешь теорию!' :
+                          percent >= 60 ? '📚 Неплохо! Повтори свойства фигур.' :
+                          '📖 Стоит перечитать параграф про параллелограмм.';
+                resultMessage.textContent = msg;
             }
         }
 
-        // ---------- ЭКРАН РЕЗУЛЬТАТА ----------
-        function showResultScreen() {
-            gameArea.classList.add('hidden');
-            resultScreen.classList.remove('hidden');
-            finalScore.textContent = score;
-
-            const percent = Math.round((score / totalQuestions) * 100);
-            let msg = '';
-            if (percent === 100) msg = '🌟 Идеально! Ты — гений геометрии!';
-            else if (percent >= 80) msg = '🔥 Отлично! Ты хорошо знаешь теорию!';
-            else if (percent >= 60) msg = '📚 Неплохо! Повтори свойства фигур.';
-            else msg = '📖 Стоит перечитать параграф про параллелограмм и треугольники.';
-            resultMessage.textContent = msg;
-        }
-
-        // ---------- СБРОС / РЕСТАРТ ----------
         function resetGame() {
-            // перемешиваем вопросы для интереса
-            shuffleArray(questions);
+            shuffle(questions);
             currentIndex = 0;
             score = 0;
             isAnswered = false;
@@ -561,41 +442,23 @@
             resultScreen.classList.add('hidden');
             gameArea.classList.remove('hidden');
             renderQuestion(0);
-            // сбросить кнопку "Следующий"
             nextBtn.classList.add('hidden');
             checkBtn.disabled = false;
         }
 
-        // ---------- НАВЕШИВАНИЕ СОБЫТИЙ ----------
         checkBtn.addEventListener('click', checkAnswer);
         nextBtn.addEventListener('click', goToNext);
         resetBtn.addEventListener('click', resetGame);
-        restartFromResultBtn.addEventListener('click', resetGame);
-
-        // ---------- СТАРТ ----------
-        // перемешаем вопросы при старте
-        shuffleArray(questions);
+        restartBtn.addEventListener('click', resetGame);
+        shuffle(questions);
         renderQuestion(0);
-
-        // для удобства: если нажать Enter в любом месте, сработает проверка
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !resultScreen.classList.contains('hidden')) {
-                // если на результате, рестарт
-                if (!resultScreen.classList.contains('hidden')) {
-                    resetGame();
-                }
-            } else if (e.key === 'Enter' && !gameArea.classList.contains('hidden')) {
-                if (!isAnswered) {
-                    checkAnswer();
-                } else {
-                    // если уже ответили, то переходим дальше
-                    if (!nextBtn.classList.contains('hidden')) {
-                        goToNext();
-                    }
-                }
+            if (e.key === 'Enter') {
+                if (!resultScreen.classList.contains('hidden')) resetGame();
+                else if (!isAnswered) checkAnswer();
+                else if (!nextBtn.classList.contains('hidden')) goToNext();
             }
         });
-
     })();
 </script>
 </body>
